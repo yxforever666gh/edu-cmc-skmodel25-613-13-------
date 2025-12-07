@@ -1,0 +1,57 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1421932: <No1> in cluster <MSUCluster> Done
+
+Job <No1> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Sun Dec  7 20:47:51 2025
+Job was executed on host(s) <polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <normal>, as user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Sun Dec  7 20:47:52 2025
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the home directory.
+</polusfs/home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13/SuperComputer> was used as the working directory.
+Started at Sun Dec  7 20:47:52 2025
+Terminated at Sun Dec  7 20:48:43 2025
+Results reported at Sun Dec  7 20:48:43 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J "No1"             # 任务名
+#BSUB -n 1                     # 只用1个CPU核（顺序程序）
+#BSUB -W 00:30                 # 预估时间 20 分钟，够用就行
+#BSUB -q normal                 # 队列名（按你学校文档来，如果有别的，比如 cpu / normal 就改这里）
+#BSUB -oo No1.%J.out       # 标准输出（覆盖）
+#BSUB -eo No1.%J.err       # 标准错误（覆盖）
+
+g++ -O3 -std=c++11 No1.cpp -o No1
+
+echo "Start sequential PCG ..."
+./No1
+echo "Done."
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   50.32 sec.
+    Max Memory :                                 73 MB
+    Average Memory :                             57.70 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              5
+    Max Threads :                                6
+    Run time :                                   51 sec.
+    Turnaround time :                            52 sec.
+
+The output (if any) follows:
+
+Start sequential PCG ...
+Grid 400x600: iterations = 2056, time = 4.82615 s
+Grid 800x1200: iterations = 4237, time = 42.9729 s
+Done.
+
+
+PS:
+
+Read file <No1.1421932.err> for stderr output of this job.
+
