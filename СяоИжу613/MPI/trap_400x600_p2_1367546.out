@@ -1,0 +1,62 @@
+Sender: LSF System <lsfadmin@polus-c3-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1367546: <trap_400x600_p2> in cluster <MSUCluster> Done
+
+Job <trap_400x600_p2> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Fri Nov 28 15:58:46 2025
+Job was executed on host(s) <2*polus-c3-ib.bmc.hpc.cs.msu.ru>, in queue <short>, as user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Fri Nov 28 15:58:47 2025
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the home directory.
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the working directory.
+Started at Fri Nov 28 15:58:47 2025
+Terminated at Fri Nov 28 15:59:01 2025
+Results reported at Fri Nov 28 15:59:01 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#BSUB -J "trap_400x600_p2"
+#BSUB -n 2                 # 2 个 MPI 进程
+#BSUB -W 00:10                # 预估运行时间 10 分钟，可按需要修改
+#BSUB -o "trap_400x600_p2_%J.out"
+#BSUB -e "trap_400x600_p2_%J.err"
+
+# 加载 MPI 环境
+source /polusfs/setenv/setup.SMPI
+
+# 如需在作业中编译，可以保留这一行；
+# 如果你已经在外面编译好了 trapezoid_mpi，可以把下面这一行删掉或注释掉
+mpic++ -std=c++11 -O3 trapezoid_mpi.cpp -o trapezoid_mpi
+
+# 运行程序：400 x 600 网格，2 个进程
+mpiexec -np 2 ./trapezoid_mpi 400 600
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   25.14 sec.
+    Max Memory :                                 134 MB
+    Average Memory :                             100.75 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                15
+    Run time :                                   21 sec.
+    Turnaround time :                            15 sec.
+
+The output (if any) follows:
+
+===== Trapezoid MPI summary =====
+MPI processes (P): 2
+Grid size (M x N): 400 x 600
+Iterations:        1822
+Solve time (s):    11.3354325071
+SUMMARY_LINE: P=2 M=400 N=600 iters=1822 time=11.3354325071
+
+
+PS:
+
+Read file <trap_400x600_p2_1367546.err> for stderr output of this job.
+

@@ -1,0 +1,53 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1329186: <No2_T32> in cluster <MSUCluster> Exited
+
+Job <No2_T32> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Tue Oct 28 22:21:23 2025
+Job was executed on host(s) <16*polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <normal>, as user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Tue Oct 28 22:21:23 2025
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the home directory.
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the working directory.
+Started at Tue Oct 28 22:21:23 2025
+Terminated at Tue Oct 28 22:21:24 2025
+Results reported at Tue Oct 28 22:21:24 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#BSUB -J "No2_T32"
+#BSUB -q normal
+#BSUB -o "No2_T32.%J.out"
+#BSUB -e "No2_T32.%J.err"
+#BSUB -n 16
+#BSUB -W 00:30
+#BSUB -R "span[hosts=1]"
+# 如果你们机器支持绑定线程到核心，下面两行可帮助压紧线程分布（libgomp）
+export OMP_PLACES=cores
+export OMP_PROC_BIND=close
+export OMP_NUM_THREADS=32
+./No2 800 1200 32
+
+------------------------------------------------------------
+
+Exited with exit code 1.
+
+Resource usage summary:
+
+    CPU time :                                   0.02 sec.
+    Max Memory :                                 1 MB
+    Average Memory :                             1.00 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              1
+    Max Threads :                                1
+    Run time :                                   7 sec.
+    Turnaround time :                            1 sec.
+
+The output (if any) follows:
+
+
+
+PS:
+
+Read file <No2_T32.1329186.err> for stderr output of this job.
+

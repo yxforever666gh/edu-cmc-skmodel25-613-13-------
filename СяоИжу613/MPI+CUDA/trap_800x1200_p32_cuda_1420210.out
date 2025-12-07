@@ -1,0 +1,75 @@
+Sender: LSF System <lsfadmin@polus-c3-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1420210: <trap_800x1200_p32_cuda> in cluster <MSUCluster> Done
+
+Job <trap_800x1200_p32_cuda> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Sun Dec  7 02:35:37 2025
+Job was executed on host(s) <10*polus-c3-ib.bmc.hpc.cs.msu.ru>, in queue <normal>, as user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Sun Dec  7 04:41:22 2025
+                            <6*polus-c4-ib.bmc.hpc.cs.msu.ru>
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the home directory.
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the working directory.
+Started at Sun Dec  7 04:41:22 2025
+Terminated at Sun Dec  7 04:45:03 2025
+Results reported at Sun Dec  7 04:45:03 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#BSUB -J "trap_800x1200_p32_cuda"
+#BSUB -q normal                 # 使用 normal 队列
+#BSUB -n 32                     # MPI 进程数
+#BSUB -W 00:10                  # 运行时间上限
+#BSUB -o "trap_800x1200_p32_cuda_%J.out"
+#BSUB -e "trap_800x1200_p32_cuda_%J.err"
+#BSUB -gpu "num=2"     # 申请 2 块 GPU，所有 rank 共享
+
+# 配置 MPI 环境（Polus）
+source /polusfs/setenv/setup.SMPI
+
+# 编译 MPI+CUDA 程序（ARCH/HOST_COMP 按课程要求）
+make ARCH=sm_35 HOST_COMP=mpicxx
+
+# 运行：800 x 1200 网格，16 个 MPI 进程
+mpiexec -np 16 ./trapezoid_mpi_cuda 800 1200
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   456.65 sec.
+    Max Memory :                                 565 MB
+    Average Memory :                             465.65 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              14
+    Max Threads :                                59
+    Run time :                                   51 sec.
+    Turnaround time :                            4320 sec.
+
+The output (if any) follows:
+
+make: Nothing to be done for `all'.
+===== Trapezoid MPI+CUDA summary =====
+
+MPI processes (P): 32
+Grid size (M x N): 800 x 1200
+Iterations:        1126
+Solve time (s):    1.5452704340
+Total time (s):    3.6774452690
+Init time (s):     0.4075213440
+Finalize time (s): 1.7246534910
+A*p time (s):      0.7361646630
+u,r update (s):    0.8019261120
+p update (s):      0.7469754980
+MPI comm (s):      1.6346051270
+H2D copies (s):    0.9460694980
+D2H copies (s):    0.3899427910
+SUMMARY_LINE_MPI_CUDA: P=32 M=800 N=1200 iters=1126 solve=1.5452704340 total=3.6774452690
+
+
+PS:
+
+Read file <trap_800x1200_p32_cuda_1420210.err> for stderr output of this job.
+

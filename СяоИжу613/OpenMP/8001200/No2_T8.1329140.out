@@ -1,0 +1,50 @@
+Sender: LSF System <lsfadmin@polus-c4-ib.bmc.hpc.cs.msu.ru>
+Subject: Job 1329140: <No2_T8> in cluster <MSUCluster> Exited
+
+Job <No2_T8> was submitted from host <polus-ib.bmc.hpc.cs.msu.ru> by user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Tue Oct 28 21:54:40 2025
+Job was executed on host(s) <8*polus-c4-ib.bmc.hpc.cs.msu.ru>, in queue <normal>, as user <edu-cmc-skmodel25-613-13> in cluster <MSUCluster> at Tue Oct 28 21:54:41 2025
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the home directory.
+</home_edu/edu-cmc-skmodel25-613/edu-cmc-skmodel25-613-13> was used as the working directory.
+Started at Tue Oct 28 21:54:41 2025
+Terminated at Tue Oct 28 21:54:42 2025
+Results reported at Tue Oct 28 21:54:42 2025
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#BSUB -J "No2_T8"
+#BSUB -q normal
+#BSUB -o "No2_T8.%J.out"
+#BSUB -e "No2_T8.%J.err"
+#BSUB -n 8
+#BSUB -W 01:30
+#BSUB -R "span[hosts=1]"
+export OMP_NUM_THREADS=8
+./No2 800 1200 8
+
+------------------------------------------------------------
+
+Exited with exit code 1.
+
+Resource usage summary:
+
+    CPU time :                                   0.02 sec.
+    Max Memory :                                 4 MB
+    Average Memory :                             2.00 MB
+    Total Requested Memory :                     -
+    Delta Memory :                               -
+    Max Swap :                                   -
+    Max Processes :                              1
+    Max Threads :                                1
+    Run time :                                   2 sec.
+    Turnaround time :                            2 sec.
+
+The output (if any) follows:
+
+
+
+PS:
+
+Read file <No2_T8.1329140.err> for stderr output of this job.
+
